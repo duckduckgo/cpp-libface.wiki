@@ -50,23 +50,23 @@ You will mainly use the following URLs:
 
     This will import everything in the file at PATH_TO_INPUT_FILE into the currently running lib-face instance's memory.
 
-    **Selecting the file to import:** The **file=PATH_TO_INPUT_FILE** parameter controls which file to import data from.
+    * **Selecting the file to import:** The **file=PATH_TO_INPUT_FILE** parameter controls which file to import data from.
 
-    **Importing Sorted Files:** You may also import a pre-sorted file and hint to lib-face that the file is sorted using the **sorted=1** query parameter. Importing sorted files is much (up to 4x faster) faster than importing files that are not sorted.
+    * **Importing Sorted Files:** You may also import a pre-sorted file and hint to lib-face that the file is sorted using the **sorted=1** query parameter. Importing sorted files is much (up to 4x faster) faster than importing files that are not sorted.
 
-    Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&sorted=1
+        Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&sorted=1
 
-    **Limiting Lines Imported:** If you only want to import the first **N** lines of the input file, you can also pass in a **limit=N** GET parameter.
+    * **Limiting Lines Imported:** If you only want to import the first **N** lines of the input file, you can also pass in a **limit=N** GET parameter.
 
-    Example of importing only up to the first 10 lines of an unsorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
+        Example of importing only up to the first 10 lines of an unsorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
 
 2.  The query URL: http://localhost:6767/face/suggest/?q=PREFIX&n=LIMIT&callback=CB
 
-    **Setting the query prefix:** The query prefix can be set by passing **q=PREFIX** as the query parameter.
+    * **Setting the query prefix:** The query prefix can be set by passing **q=PREFIX** as the query parameter.
 
-    **Limiting the result set:** The n=LIMIT is optional and the maximum value you can supply is 32. If you specify a number greater than 32, you will receive only up to 32 results. This behaviour can be changed by modifying the handler's code. The return value is JSON formatted.
+    * **Limiting the result set:** The n=LIMIT is optional and the maximum value you can supply is 32. If you specify a number greater than 32, you will receive only up to 32 results. This behaviour can be changed by modifying the handler's code. The return value is JSON formatted.
 
-    **Passing a callback for JSONP:** You may also optionally pass a **callback=CB** parameter which treats the request as a JSONP request and wraps the output in the callback named **CB**.
+    * **Passing a callback for JSONP:** You may also optionally pass a **callback=CB** parameter which treats the request as a JSONP request and wraps the output in the callback named **CB**.
 
 3.  The export URL: http://localhost:6767/face/export/?file=PATH_TO_INPUT_FILE
 
