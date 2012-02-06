@@ -76,6 +76,12 @@ You will mainly use the following URLs:
 
     Displays various stats such as the current up time, number of items in the data store and the number of queries handled.
 
+### Command line options
+
+You can import files and change the port on which lib-face listens for new HTTP connections using the command like options
+
+TODO
+
 ### Compilation Options
 
 You can pass compiler options to make using the **COPT** variable.
@@ -88,5 +94,6 @@ You can pass compiler options to make using the **COPT** variable.
 
 You can pass these options to make as:
     make COPT="-DRMQ=SegmentTree -DNMAX=40"
+
 
 
