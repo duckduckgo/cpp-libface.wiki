@@ -34,6 +34,7 @@ Your input data file should be a text file containing separate lines for each ph
 The last component (\tSNIPPET) is optional and may be skipped.
 
 For example (shows lines with and without the SNIPPET):
+
     10        hello world        
     15        How I met your mother
     21        How do you do?            Not an answer
