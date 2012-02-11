@@ -78,9 +78,14 @@ You will mainly use the following URLs:
 
 ### Command line options
 
-You can import files and change the port on which lib-face listens for new HTTP connections using the command like options
+You can import files and change the port on which lib-face listens for new HTTP connections using the optional command like arguments:
 
-TODO
+```
+-h, --help           This screen
+-f, --file=PATH      Path of the file containing the phrases
+-p, --port=PORT      TCP port on which to start lib-face (default: 6767)
+-s, --sorted         If specified, the input file (PATH) is assumed to be sorted by phrase
+```
 
 ### Compilation Options
 
