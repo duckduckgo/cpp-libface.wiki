@@ -91,7 +91,7 @@ You can import files and change the port on which lib-face listens for new HTTP 
 
 You can pass compiler options to make using the **COPT** variable.
 
-1. **RMQ=`[SparseTable|SegmentTree`]**: The default is SegmentTree. This governs the Range Max. Query data structure to use. SegmentTree uses less memory O(n) but the query cost is O(log n). SparseTable uses more memory O(n log n) but the query cost is constant O(1). You can read more about Segment Trees and Sparse Tables for RMQ [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
+1. **RMQ=`[SparseTable|SegmentTree]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. SegmentTree uses less memory O(n) but the query cost is O(log n). SparseTable uses more memory O(n log n) but the query cost is constant O(1). You can read more about Segment Trees and Sparse Tables for RMQ [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
 
 2. **NMAX=N**: This regulates the maximum number of results every returned to a query. The default value is 32. This parameter is mainly a security measure to prevent attackers from requesting very large result sets.
 
