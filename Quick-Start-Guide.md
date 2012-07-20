@@ -62,11 +62,11 @@ You will mainly use the following URLs:
 
 2.  The query URL: http://localhost:6767/face/suggest/?q=PREFIX&n=LIMIT&callback=CB
 
-    * **Setting the query prefix:** The query prefix can be set by passing **q=PREFIX** as the query parameter.
+* **Setting the query prefix:** The query prefix can be set by passing **q=PREFIX** as the query parameter
 
-    * **Limiting the result set:** The n=LIMIT is optional and the maximum value you can supply is 32. If you specify a number greater than 32, you will receive only up to 32 results. This behaviour can be changed by modifying the handler's code. The return value is JSON formatted.
+* **Limiting the result set:** The n=LIMIT is optional and the maximum value you can supply is 32. If you specify a number greater than 32, you will receive only up to 32 results. This behaviour can be changed by modifying the handler's code. The return value is JSON formatted.
 
-    * **Passing a callback for JSONP:** You may also optionally pass a **callback=CB** parameter which treats the request as a JSONP request and wraps the output in the callback named **CB**.
+* **Passing a callback for JSONP:** You may also optionally pass a **callback=CB** parameter which treats the request as a JSONP request and wraps the output in the callback named **CB**.
 
 3.  The export URL: http://localhost:6767/face/export/?file=PATH_TO_INPUT_FILE
 
@@ -91,7 +91,17 @@ You can import files and change the port on which lib-face listens for new HTTP 
 
 You can pass compiler options to make using the **COPT** variable.
 
-1. **RMQ=`[SparseTable|SegmentTree]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. SegmentTree uses less memory O(n) but the query cost is O(log n). SparseTable uses more memory O(n log n) but the query cost is constant O(1). You can read more about Segment Trees and Sparse Tables for RMQ [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
+1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure:
+
+| Data Structure | Space Required | Build Cost | Query Cost |
+|:---------------|:---------------|:-----------|:-----------|
+| SegmentTree    | O(n) = 4n      |    O(n)    | O(lg n) = lg n |
+| SpareseTable   | O(n lg n) = 2n lg n | O(n lg n) | O(1) = 2 |
+| BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  |
+
+The constants after the = sign show the relative hidden constants for each method as implemented here. You can see that while *BenderRMQ* is asymptotically the best, it may not be the best for your data set because of the high hidden constant. That is the reason why *SegmentTree* is the default RMQ data structure. You should definitely experiment with your data set to find the best structure for your needs.
+
+You can read more about these RMQ data structures [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
 
 2. **NMAX=N**: This regulates the maximum number of results every returned to a query. The default value is 32. This parameter is mainly a security measure to prevent attackers from requesting very large result sets.
 
