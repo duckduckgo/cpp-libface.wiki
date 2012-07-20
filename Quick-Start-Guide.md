@@ -50,15 +50,15 @@ You will mainly use the following URLs:
 
     This will import everything in the file at PATH_TO_INPUT_FILE into the currently running lib-face instance's memory.
 
-    * **Selecting the file to import:** The **file=PATH_TO_INPUT_FILE** parameter controls which file to import data from.
+* **Selecting the file to import:** The **file=PATH_TO_INPUT_FILE** parameter controls which file to import data from.
 
-    * **Importing Sorted Files:** You may also import a pre-sorted file and hint to lib-face that the file is sorted using the **sorted=1** query parameter. Importing sorted files is much (up to 4x faster) faster than importing files that are not sorted.
+* **Importing Sorted Files:** You may also import a pre-sorted file and hint to lib-face that the file is sorted using the **sorted=1** query parameter. Importing sorted files is much (up to 4x faster) faster than importing files that are not sorted.
 
-        Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&sorted=1
+Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&sorted=1
 
-    * **Limiting Lines Imported:** If you only want to import the first **N** lines of the input file, you can also pass in a **limit=N** GET parameter.
+* **Limiting Lines Imported:** If you only want to import the first **N** lines of the input file, you can also pass in a **limit=N** GET parameter.
 
-        Example of importing only up to the first 10 lines of an unsorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
+Example of importing only up to the first 10 lines of an unsorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
 
 2.  The query URL: http://localhost:6767/face/suggest/?q=PREFIX&n=LIMIT&callback=CB
 
