@@ -91,7 +91,7 @@ You can import files and change the port on which lib-face listens for new HTTP 
 
 You can pass compiler options to make using the **COPT** variable.
 
-1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure. The running times are for querying 10M ranges in an array containing 4M elements. See the file [tests/rmq_perf.cpp]() for more details.
+1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure. The running times are for querying 10M ranges in an array containing 4M elements. See the file [tests/rmq_perf.cpp](https://github.com/duckduckgo/cpp-libface/blob/master/tests/rmq_perf.cpp) for more details.
 
 | Data Structure | Space Required | Build Cost | Query Cost | Build Time (sec) | Query Time (sec) |
 |:---------------|:---------------|:-----------|:-----------|-----------------:|-----------------:|
