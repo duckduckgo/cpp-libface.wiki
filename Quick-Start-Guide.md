@@ -96,8 +96,8 @@ You can pass compiler options to make using the **COPT** variable.
 | Data Structure | Space Required | Build Cost | Query Cost | Build Time (sec) | Query Time (sec) |
 |:---------------|:---------------|:-----------|:-----------|-----------------:|-----------------:|
 | SegmentTree    | O(n) = 4n      |    O(n)    | O(lg n) = lg n | 0.09 | 9.73 |
-| SpareseTable   | O(n lg n) = 2n lg n | O(n lg n) | O(1) = 2 | 0.49 | 0.7 |
-| BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  | 0.44 | 4.0 |
+| SpareseTable   | O(n lg n) = 2n lg n | O(n lg n) | O(1) = 2 | 0.49 | 0.70 |
+| BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  | 0.44 | 4.00 |
 
 The constants after the = sign show the relative hidden constants for each method as implemented here. You can see that while *BenderRMQ* is asymptotically the best, it may not be the best for your data set because of the high hidden constant. That is the reason why *SegmentTree* is the default RMQ data structure. You should definitely experiment with your data set to find the best structure for your needs.
 
