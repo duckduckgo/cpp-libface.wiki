@@ -91,13 +91,13 @@ You can import files and change the port on which lib-face listens for new HTTP 
 
 You can pass compiler options to make using the **COPT** variable.
 
-1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure:
+1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure. The running times are for querying 10M ranges in an array containing 4M elements. See the file [tests/rmq_perf.cpp]() for more details.
 
-| Data Structure | Space Required | Build Cost | Query Cost |
-|:---------------|:---------------|:-----------|:-----------|
-| SegmentTree    | O(n) = 4n      |    O(n)    | O(lg n) = lg n |
-| SpareseTable   | O(n lg n) = 2n lg n | O(n lg n) | O(1) = 2 |
-| BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  |
+| Data Structure | Space Required | Build Cost | Query Cost | Build Time (sec) | Query Time (sec) |
+|:---------------|:---------------|:-----------|:-----------|-----------------:|-----------------:|
+| SegmentTree    | O(n) = 4n      |    O(n)    | O(lg n) = lg n | 0.09 | 9.73 |
+| SpareseTable   | O(n lg n) = 2n lg n | O(n lg n) | O(1) = 2 | 0.49 | 0.7 |
+| BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  | 0.44 | 4.0 |
 
 The constants after the = sign show the relative hidden constants for each method as implemented here. You can see that while *BenderRMQ* is asymptotically the best, it may not be the best for your data set because of the high hidden constant. That is the reason why *SegmentTree* is the default RMQ data structure. You should definitely experiment with your data set to find the best structure for your needs.
 
