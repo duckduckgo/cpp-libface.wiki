@@ -91,7 +91,7 @@ You can import files and change the port on which lib-face listens for new HTTP 
 
 You can pass compiler options to make using the **COPT** variable.
 
-1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure. The running times are for querying 10M ranges in an array containing 4M elements. See the file [tests/rmq_perf.cpp](https://github.com/duckduckgo/cpp-libface/blob/master/tests/rmq_perf.cpp) for more details.
+1. **RMQ=`[SparseTable|SegmentTree|BenderRMQ]`**: The default is SegmentTree. This governs the Range Max. Query data structure to use. This table summarizes the cost for each structure.
 
 | Data Structure | Space Required | Build Cost | Query Cost | Build Time (sec) | Query Time (sec) |
 |:---------------|:---------------|:-----------|:-----------|-----------------:|-----------------:|
@@ -100,6 +100,22 @@ You can pass compiler options to make using the **COPT** variable.
 | BenderRMQ      | O(n) = 8n      |     O(n)   | O(1) = 10  | 0.44 | 4.00 |
 
 The constants after the = sign show the relative hidden constants for each method as implemented here. You can see that while *BenderRMQ* is asymptotically the best, it may not be the best for your data set because of the high hidden constant. That is the reason why *SegmentTree* is the default RMQ data structure. You should definitely experiment with your data set to find the best structure for your needs.
+
+The running times are for querying 10M ranges in an array containing 4M elements. See the file [tests/rmq_perf.cpp](https://github.com/duckduckgo/cpp-libface/blob/master/tests/rmq_perf.cpp) for more details. All benchmarks were run using the command ```make perf COPT="-O2 -DNDEBUG"```
+
+| Data Structure | Build Time (sec) | Query Time (sec) |
+|:---------------|-----------------:|-----------------:|
+| SegmentTree    | 0.09 | 9.73 |
+| SpareseTable   | 0.49 | 0.70 |
+| BenderRMQ      | 0.44 | 4.00 |
+
+The following table shows the same information, but for querying 10M ranges in an array containing 4M elements.
+
+| Data Structure | Build Time (sec) | Query Time (sec) |
+|:---------------|-----------------:|-----------------:|
+| SegmentTree    | 0.23 | 32.61 |
+| SpareseTable   | 2.68 | 2.53 |
+| BenderRMQ      | 1.04 | 13.96 |
 
 You can read more about these RMQ data structures [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
 
