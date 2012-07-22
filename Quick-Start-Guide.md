@@ -109,7 +109,7 @@ The running times are for querying 10M ranges in an array containing 4M elements
 | SpareseTable   | 0.49 | 0.70 |
 | BenderRMQ      | 0.44 | 4.00 |
 
-The following table shows the same information, but for querying 10M ranges in an array containing 4M elements.
+The following table shows the same information, but for querying 30M ranges in an array containing 8M elements.
 
 | Data Structure | Build Time (sec) | Query Time (sec) |
 |:---------------|-----------------:|-----------------:|
