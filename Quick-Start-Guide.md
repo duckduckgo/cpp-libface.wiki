@@ -114,7 +114,7 @@ The following table shows the same information, but for querying 30M ranges in a
 | Data Structure | Build Time (sec) | Query Time (sec) |
 |:---------------|-----------------:|-----------------:|
 | SegmentTree    | 0.23 | 32.61 |
-| SpareseTable   | 2.68 | 2.53 |
+| SpareseTable   | 1.16 | 2.96 |
 | BenderRMQ      | 1.14 | 12.76 |
 
 You can read more about these RMQ data structures [here](http://community.topcoder.com/tc?module=Static&d1=tutorials&d2=lowestCommonAncestor).
