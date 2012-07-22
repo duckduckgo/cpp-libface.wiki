@@ -124,7 +124,6 @@ You can read more about these RMQ data structures [here](http://community.topcod
 3. **INPUT_LINE_SIZE=N**: The maximum length of a line expected to be seen in the input file. lib-face internally uses an FSM (Finite State Automata) to parse input lines. If any line in your input file is greater than this, then lib-face will either crash or you will get undefined behaviour. Please set this value carefully. The default is 8192.
 
 You can pass these options to make as:
-    make COPT="-DRMQ=SegmentTree -DNMAX=40"
-
-
-
+```
+make COPT="-DRMQ=SegmentTree -DNMAX=40"
+```
