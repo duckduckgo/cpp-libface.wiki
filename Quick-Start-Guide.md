@@ -6,14 +6,14 @@
 
 ### Download (and extract) lib-face
 
-    $> wget "https://github.com/dhruvbird/lib-face/tarball/master"
-    $> tar -zvxf dhruvbird-lib-face-(some-number).tar
-    $> cd dhruvbird-lib-face-(some-number)
+    $> wget "https://github.com/duckduckgo/cpp-libface/archive/master.tar.gz"
+    $> tar -zvxf cpp-libface-master.tar.gz
+    $> cd cpp-libface-master
 
-or from the [github](https://github.com/dhruvbird/lib-face) repository
+Or get it from the [github](https://github.com/duckduckgo/cpp-libface) repository as shown below:
 
-    $> git clone git://github.com/dhruvbird/lib-face.git
-    $> cd lib-face
+    $> git clone git@github.com:duckduckgo/cpp-libface.git
+    $> cd cpp-libface
 
 ### Compile lib-face
 
