@@ -26,7 +26,7 @@ Update the submodules:
 
 ### Start lib-face
 
-    $> ./lib-face
+    $> ./lib-face -f path_to_input_file.tsv
 
 That's it!!
 
