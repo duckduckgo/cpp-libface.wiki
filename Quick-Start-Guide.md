@@ -15,6 +15,11 @@ Or get it from the [github](https://github.com/duckduckgo/cpp-libface) repositor
     $> git clone git@github.com:duckduckgo/cpp-libface.git
     $> cd cpp-libface
 
+Update the submodules:
+
+    $> git submodule update --init deps/libuv/
+    $> git submodule update --init deps/http-parser/
+
 ### Compile lib-face
 
     $> make
