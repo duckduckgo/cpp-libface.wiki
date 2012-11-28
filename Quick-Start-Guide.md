@@ -52,13 +52,13 @@ You will mainly use the following URLs:
 
 * **Selecting the file to import:** The **file=PATH_TO_INPUT_FILE** parameter controls which file to import data from.
 
-* **Importing Sorted Files:** You may also import a pre-sorted file and hint to lib-face that the file is sorted using the **sorted=1** query parameter. Importing sorted files is much (up to 4x faster) faster than importing files that are not sorted.
+* **Importing Sorted Files:** You may also import a pre-sorted file to lib-face. lib-face will automatically deduce the sortedness of the input file and speed up the import process. Importing sorted files is much (up to 4x faster [actually O(log n)]) faster than importing files that are not sorted.
 
-Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&sorted=1
+Example of importing a sorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE
 
 * **Limiting Lines Imported:** If you only want to import the first **N** lines of the input file, you can also pass in a **limit=N** GET parameter.
 
-Example of importing only up to the first 10 lines of an unsorted file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
+Example of importing only up to the first 10 lines of a file: http://localhost:6767/face/import/?file=PATH_TO_INPUT_FILE&limit=10
 
 2.  The query URL: http://localhost:6767/face/suggest/?q=PREFIX&n=LIMIT&callback=CB
 
@@ -70,7 +70,7 @@ Example of importing only up to the first 10 lines of an unsorted file: http://l
 
 3.  The export URL: http://localhost:6767/face/export/?file=PATH_TO_INPUT_FILE
 
-    Exports the in-memory data store to the file specified by the file= parameter. This file is written sorted so that you can import it using the sorted file import command.
+    Exports the in-memory data store to the file specified by the file= parameter. This file is written sorted so that the next time you import this file, the import will take much lesser time.
 
 4.  The status URL: http://localhost:6767/face/stats/
 
@@ -84,7 +84,7 @@ You can import files and change the port on which lib-face listens for new HTTP 
 -h, --help           This screen
 -f, --file=PATH      Path of the file containing the phrases
 -p, --port=PORT      TCP port on which to start lib-face (default: 6767)
--s, --sorted         If specified, the input file (PATH) is assumed to be sorted by phrase
+-l, --limit=LIMIT    Load only the first LIMIT lines from PATH (default: -1 [unlimited])
 ```
 
 ### Compilation Options
