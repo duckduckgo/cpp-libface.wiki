@@ -4,21 +4,24 @@
 
 * [The GNU C & C++ Compilers](http://gcc.gnu.org/)
 
-### Download (and extract) lib-face
+### Download (and extract) lib-face & its dependencies
 
     $> wget "https://github.com/duckduckgo/cpp-libface/archive/master.tar.gz"
     $> tar -zvxf cpp-libface-master.tar.gz
     $> cd cpp-libface-master
+    $> cd deps
+    $> wget https://github.com/joyent/http-parser/archive/master.tar.gz -O http-parser-master.tar.gz
+    $> wget https://github.com/joyent/libuv/archive/master.tar.gz -O libuv-master.tar.gz
+    $> rmdir http-parser
+    $> rmdir libuv
+    $> mv http-parser-master http-parser
+    $> rmdir libuv-master libuv
 
 Or get it from the [github](https://github.com/duckduckgo/cpp-libface) repository as shown below:
 
-    $> git clone git@github.com:duckduckgo/cpp-libface.git
+    $> git clone --recursive git@github.com:duckduckgo/cpp-libface.git
     $> cd cpp-libface
 
-Update the submodules:
-
-    $> git submodule update --init deps/libuv/
-    $> git submodule update --init deps/http-parser/
 
 ### Compile lib-face
 
