@@ -16,6 +16,7 @@
     $> rmdir libuv
     $> mv http-parser-master http-parser
     $> rmdir libuv-master libuv
+    $> cd ..
 
 Or get it from the [github](https://github.com/duckduckgo/cpp-libface) repository as shown below:
 
